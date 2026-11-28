@@ -1,1 +1,5 @@
-﻿
+﻿Input is the schematic for a rollercoaster.
+
+1: What is the maximum height the rollercoaster reaches?
+2: As above, but height increases are non-linear.
+3: As above, but even non-linearer.

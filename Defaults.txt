@@ -1,5 +1,5 @@
 Challenge=FlipFlop
-Day=1
+Day=2
 Puzzle=1
 Mode=Test
 Year=2025
