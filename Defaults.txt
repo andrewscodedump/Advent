@@ -1,5 +1,5 @@
-Challenge=FlipFlop
-Day=2
+Challenge=Advent
+Day=1
 Puzzle=1
 Mode=Test
-Year=2025
+Year=2026
