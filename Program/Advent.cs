@@ -249,7 +249,7 @@ public partial class AdventOfCode : Form
                 break;
             default:
                 updYear.Minimum = 2015;
-                updYear.Maximum = 2025;
+                updYear.Maximum = 2026;
                 updDay.Maximum = year == 2025 ? 12 : 25;
                 updPuzzle.Maximum = 2;
                 break;

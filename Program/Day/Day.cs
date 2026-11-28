@@ -110,29 +110,28 @@ public abstract partial class Day
 
     #region Private Methods
 
-    private string GetInputPath()
+    private bool TryGetFolderSuffix(string testFolder, out string suffix)
     {
-        string folderSuffix= (challenge, year) switch
+        suffix = (challenge, year) switch
         {
             // Try in Inputs folder first
-            ("Advent", 2025) => $@"{year}\Inputs\Days{((day - 1) / 6 * 6) + 1:D2}-{((day - 1) / 6 * 6) + 6:D2}\Day{day:D2}",
-            ("Advent" or "Codyssi" or "Everybody", _) => $@"{year}\Inputs\Days{((day - 1) / 5 * 5) + 1:D2}-{((day - 1) / 5 * 5) + 5:D2}\Day{day:D2}",
-            ("FlipFlop", _) => $@"{year}\Inputs\Day{day:D2}",
-            ("Euler", _) => $@"Pages{((year - 1) / 5 * 5) + 1:D2}-{((year - 1) / 5 * 5) + 5:D2}\Page{year:D2}\Inputs\Parts{((day - 1) / 5 * 5) + 1:D2}-{((day - 1) / 5 * 5) + 5:D2}\Part{day:D2}",
+            ("Advent", 2025) => $@"{year}\{testFolder}\Days{((day - 1) / 6 * 6) + 1:D2}-{((day - 1) / 6 * 6) + 6:D2}\Day{day:D2}",
+            ("Advent", 2026) => $@"{year}\{testFolder}\Days{((day - 1) / 6 * 6) + 1:D2}-{((day - 1) / 6 * 6) + 6:D2}\Day{day:D2}",
+            ("Advent" or "Codyssi" or "Everybody", _) => $@"{year}\{testFolder}\Days{((day - 1) / 5 * 5) + 1:D2}-{((day - 1) / 5 * 5) + 5:D2}\Day{day:D2}",
+            ("FlipFlop", _) => $@"{year}\{testFolder}\Day{day:D2}",
+            ("Euler", _) => $@"Pages{((year - 1) / 5 * 5) + 1:D2}-{((year - 1) / 5 * 5) + 5:D2}\Page{year:D2}\{testFolder}\Parts{((day - 1) / 5 * 5) + 1:D2}-{((day - 1) / 5 * 5) + 5:D2}\Part{day:D2}",
             _ => throw new ArgumentException("Invalid challenge type", "challenge"),
         };
-        if (!Directory.Exists($@"{rootFolder}\{challenge}\{folderSuffix}"))
-        {
-            folderSuffix = (challenge, year) switch
-            {
-                // Not in Inputs - try the Done folder instead
-                ("Advent", 2025) => $@"{year}\Done\Days{((day - 1) / 6 * 6) + 1:D2}-{((day - 1) / 6 * 6) + 6:D2}\Day{day:D2}",
-                ("Advent" or "Codyssi" or "Everybody", _) => $@"{year}\Done\Days{((day - 1) / 5 * 5) + 1:D2}-{((day - 1) / 5 * 5) + 5:D2}\Day{day:D2}",
-                ("FlipFlop", _) => $@"{year}\Done\Day{day:D2}",
-                ("Euler", _) => $@"Pages{((year - 1) / 5 * 5) + 1:D2}-{((year - 1) / 5 * 5) + 5:D2}\Page{year:D2}\Done\Parts{((day - 1) / 5 * 5) + 1:D2}-{((day - 1) / 5 * 5) + 5:D2}\Part{day:D2}",
-                _ => throw new ArgumentException("Invalid challenge type", "challenge"),
-            };
-        }
+        return Directory.Exists($@"{rootFolder}\{challenge}\{suffix}");
+    }
+
+    private string GetInputPath()
+    {
+        if (TryGetFolderSuffix("Inputs", out string folderSuffix)) return $@"{rootFolder}\{challenge}\{folderSuffix}";
+        if (TryGetFolderSuffix("Done", out folderSuffix)) return $@"{rootFolder}\{challenge}\{folderSuffix}";
+        if (TryGetFolderSuffix("WIP", out folderSuffix)) return $@"{rootFolder}\{challenge}\{folderSuffix}";
+        if (TryGetFolderSuffix("ToDo", out folderSuffix)) return $@"{rootFolder}\{challenge}\{folderSuffix}";
+        if (TryGetFolderSuffix("Refactor", out folderSuffix)) return $@"{rootFolder}\{challenge}\{folderSuffix}";
         return $@"{rootFolder}\{challenge}\{folderSuffix}";
     }
 
