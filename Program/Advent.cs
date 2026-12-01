@@ -278,13 +278,14 @@ public partial class AdventOfCode : Form
             "FlipFlop" => 3,
             _ => 2
         };
-        int days = challenge switch
+        int days = (challenge, year) switch
         {
-            "Euler" => 50,
-            "Codyssi" => year == 2024 ? 4 : 18,
-            "FlipFlop" => 7,
-            "Everybody" => 20,
-            _ => year == 2025 ? 12 : 25
+            ("Euler", _) => 50,
+            ("Codyssi", _) => year == 2024 ? 4 : 18,
+            ("FlipFlop", _) => 7,
+            ("Everybody", _) => 20,
+            (_, 2025 or 2026) => 12,
+            (_, _) => 25,
         };
         StringBuilder output = new();
         Debug.WriteLine($"Starting Batch Run for {year}");

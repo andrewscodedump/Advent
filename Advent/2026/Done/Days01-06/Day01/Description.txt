@@ -1,0 +1,4 @@
+﻿Input is a list of ID numbers for presents.
+
+What is the product of the three most common IDs?
+As above, but the three least common.

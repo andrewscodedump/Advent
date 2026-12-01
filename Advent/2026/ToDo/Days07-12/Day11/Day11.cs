@@ -1,4 +1,4 @@
-﻿namespace AdventXXXX;
+﻿namespace Advent2026;
 
 public partial class Day11 : Advent.Day
 {
