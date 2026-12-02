@@ -1,0 +1,4 @@
+﻿Input is a set of instructions for a robot's movements on a repeating line
+
+How far does it travel?
+What is the farthest possible travel by rearranging the inputs?
