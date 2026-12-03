@@ -1,0 +1,4 @@
+﻿Input is a map of a forest.
+
+How many sets of trees make the corner of a square?
+As above, but squares may be rotated.
