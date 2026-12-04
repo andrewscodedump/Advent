@@ -1,0 +1,4 @@
+﻿Input is a list of degraded barcodes.
+
+What is the minimum number of instructions to send to the printer to reproduce them?
+There's actually only one barcode, which is all the little ones joined together.
