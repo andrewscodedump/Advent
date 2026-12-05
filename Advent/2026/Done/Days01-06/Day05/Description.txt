@@ -1,0 +1,4 @@
+﻿Input is a list of the buttons on a weird microwave.
+
+What is the sum of all the numbers that can be displayed by pressing at most three buttons?
+Given the display is limited to 4 characters and no limit on the number of presses, what is the sum of all possible numbers that can be displayed?
