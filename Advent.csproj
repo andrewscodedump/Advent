@@ -52,7 +52,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Advent\2026\WIP\Days01-06\" />
+    <Folder Include="Advent\2026\ToDo\Days01-06\" />
     <Folder Include="Codyssi\2024\Inputs\" />
     <Folder Include="Codyssi\2024\Done\" />
     <Folder Include="Codyssi\2024\WIP\" />
