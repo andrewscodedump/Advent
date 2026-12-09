@@ -34,18 +34,23 @@ public abstract partial class Day
         }
         StartingMap = new(SimpleMap);
     }
-    public void PopulateMapFromInputWithBorders(char borderChar) => PopulateMapFromInputWithBorders(borderChar, out _, out _);
-    public void PopulateMapFromInputWithBorders(char borderChar, out int width, out int height) => PopulateMapWithBorders(Inputs, borderChar, out width, out height);
+    public void PopulateMapFromInputWithBorders(char borderChar) => PopulateMapFromInputWithBorders(borderChar, out _, out _, 1);
+    public void PopulateMapFromInputWithBorders(char borderChar, int borderWidth) => PopulateMapFromInputWithBorders(borderChar, out _, out _, borderWidth);
+    public void PopulateMapFromInputWithBorders(char borderChar, out int width, out int height) => PopulateMapWithBorders(Inputs, borderChar, out width, out height, 1);
+    public void PopulateMapFromInputWithBorders(char borderChar, out int width, out int height, int borderWidth) => PopulateMapWithBorders(Inputs, borderChar, out width, out height, borderWidth);
     public void PopulateMapWithBorders(string[] inputs, char borderChar) => PopulateMapWithBorders(inputs, borderChar, out _, out _);
+    public void PopulateMapWithBorders(string[] inputs, char borderChar, int borderWidth) => PopulateMapWithBorders(inputs, borderChar, out _, out _, borderWidth);
 
-    public void PopulateMapWithBorders(string[] inputs, char borderChar, out int width, out int height)
+    public void PopulateMapWithBorders(string[] inputs, char borderChar, out int width, out int height) => PopulateMapWithBorders(inputs, borderChar, out width, out height, 1);
+
+    public void PopulateMapWithBorders(string[] inputs, char borderChar, out int width, out int height, int borderWidth)
     {
         SimpleMap = [];
         width = inputs[0].Length; height = inputs.Length;
-        for (int y = -1; y <= height; y++)
-            for (int x = -1; x <= width; x++)
+        for (int y = -borderWidth; y <= height + borderWidth - 1; y++)
+            for (int x = -borderWidth; x <= width + borderWidth - 1; x++)
             {
-                if (x == -1 || y == -1 || x == width || y == height)
+                if (x < 0 || y < 0 || x >= width || y >= height)
                     SimpleMap[(x, y)] = borderChar;
                 else
                     SimpleMap[(x, y)] = inputs[y][x];
