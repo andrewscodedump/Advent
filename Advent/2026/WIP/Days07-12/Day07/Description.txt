@@ -1,0 +1,3 @@
+﻿Input is a list of absolute or relative positions of a bunch of things.
+
+Where is the shovel?
