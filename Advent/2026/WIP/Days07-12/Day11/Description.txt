@@ -1,0 +1,4 @@
+﻿Input is the code for a (very) simple computer. 
+
+Initialise the computer with 2026 and run the program; what is the result?
+How many possible inputs can return the result 2026?
