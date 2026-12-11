@@ -1,5 +1,5 @@
 Challenge=Advent
-Day=5
-Puzzle=1
+Day=10
+Puzzle=2
 Mode=Test
 Year=2026

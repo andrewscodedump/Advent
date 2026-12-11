@@ -1,0 +1,4 @@
+﻿Input is a set of maps of caves with robots
+
+What is the product of the shortest route for each robot to get to shelter?
+As before, but the same instruction is sent to all robots at the same time.
