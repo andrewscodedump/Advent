@@ -1,0 +1,3 @@
+﻿Input is the schematic for building a (very, very big) room.
+
+Once the room is fully built, what is the shortest way across it?
